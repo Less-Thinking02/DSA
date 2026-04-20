@@ -3,18 +3,15 @@ public class Main {
     public static void main(String[] args) {
 
         Linkedlist ll = new Linkedlist();
-        ll.insertatstart(10);
-        ll.insertatstart(20);
-        ll.insertatstart(30);
         ll.insertatstart(40);
+        ll.insertatstart(30);
+        ll.insertatstart(20);
+        ll.insertatstart(10);
 
         ll.printAll();
-int val=ll.deleteatstart();
-System.out.println("Deleted " + val);
-
-//        ll.insertatindex(1, 30);
-
+ll.inserusingrecusrion( 99 ,2);
         ll.printAll();
+
 
     }
 }
@@ -170,6 +167,38 @@ int val = temp.next.value;
         temp.next = temp.next.next;
 size--;
 return val;
+    }
+
+    void inserusingrecusrion(int val, int position) {
+        head = insertusingrecursion( head, val , position);
+    }
+
+ private   Node insertusingrecursion(Node head, int val,int position) {
+
+        if(position<0 || position>size){
+            System.out.println("Invalid position");
+            return head;
+        }
+
+
+        if(head==null){
+            Node n1 = new Node(val);
+            tail=n1;
+            size++;
+            return n1;
+        }
+
+        if(position==0){
+Node n1 = new Node(val);
+n1.next= head;
+size++;
+return n1;
+        }
+//
+        head.next = insertusingrecursion(head.next, val ,position-1);
+
+        return head;
+
     }
 
     void printAll() {

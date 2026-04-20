@@ -25,24 +25,28 @@
 // Frequency: 3
 
 import java.util.*;
-import java.util.Scanner;
 
 public class Program45{
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Enter a sentence: ");
-        String sentence = sc.nextLine();
-        String[] words= sentence.split("\\s+");
-        Map<String, Integer> wordcounter = new LinkedHashMap<>();
-        for (String word: words){
-            word = word.toLowerCase();
-            wordcounter.put( word, wordcounter.getOrDefault(word, 0) + 1);
-        }
+       public static void main(String[] args) {
 
-    int maxFrequency = 0;
-    List<String
 
-    }
+           // Create a map
+           Map<String, Integer> amap = new HashMap<>();
+
+           // Add data
+           amap.put("Apple", 10);
+           amap.put("Banana", 20);
+           amap.put("Orange", 15);
+
+           // for-each loop over map entries
+           for (Map.Entry<String, Integer> entry : amap.entrySet()) {
+               System.out.println(entry.getKey() + " : " + entry.getValue());
+           }
+
+       }
+
+
+    
 
 }
